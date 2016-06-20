@@ -17,3 +17,7 @@ Also it might be beneficial to avoid using folder or file names with spaces. The
 "C:\'Program Files'\matlab" in your path over "C:\Progra~1\matlab" or Progra~2 for Program Files (x86). However, I haven't had any problems with spaces in Jenkins, rather on other applications such as Tomcat.
 
 Next, under "Git Plugin", enter your user.name and user.email that should be configured already. After this, you're ready to create a Jenkins testing program!
+
+****
+
+Next: [Create Jenkins Project](https://github.com/nthakur34/JenkinsGithub/wiki/Create-Jenkins-Project)
