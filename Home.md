@@ -7,6 +7,8 @@ So if a contributor for CERR wants to push some edits to the project, they would
 
 Its rather simple. Just fetch any new branches. Checkout the testing branch. commit and push any changes to that branch. Check email the next day to see if merge to master failed, fix code to pass tests, re-push code.
 
+**** 
+
 * [Installation](https://github.com/nthakur34/JenkinsGithub/wiki/Installation)
 * [Set-up Jenkins](https://github.com/nthakur34/JenkinsGithub/wiki/Set-up-Jenkins)
 * [Create Jenkins Project](https://github.com/nthakur34/JenkinsGithub/wiki/Create-Jenkins-Project)
