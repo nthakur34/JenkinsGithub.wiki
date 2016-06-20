@@ -36,7 +36,7 @@ Also it might be beneficial to avoid using folder or file names with spaces. The
 
 Next, under "Git Plugin", enter your user.name and user.email that should be configured already. After this, you're ready to create a Jenkins testing program!
 
-#### Create Jenkins Project
+## Create Jenkins Project
 Create a New Item from the side bar and give it a name. Now select "Freestyle project". Afterwords, configure your project.
 
 1. Select "Github Project" under Description box, and enter the Github project URL, e.g. https://github.com/user/project
