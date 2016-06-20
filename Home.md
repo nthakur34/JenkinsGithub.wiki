@@ -41,13 +41,13 @@ Create a New Item from the side bar and give it a name. Now select "Freestyle pr
 
 1. Select "Github Project" under Description box, and enter the Github project URL, e.g. https://github.com/user/project
 
-<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/project.png" width = "750">
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/new1.png" width = "750">
 
 2. Select Git as the Source Code Management with the repository URL (https://github.com/user/project.git). Add the branch you want to build to. In our case we use the  "test" branch, so type "*/test".
 
 3. Under that same section, add an additional behavior, "Merge before build". Set the name of the repository (usually 'origin'), and the branch to merge to (in this case 'master'). Leave the rest with the default settings.
 
-<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/merge.png" width = "750">
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/new2.png" width = "750">
 
 4. next add the Build Trigger. In our case we would build periodically. Select the question mark next to the schedule box to properly understand scheduling syntax. To set as 12:00am daily, type "0 0 * * \*" into the box.<sup>**(1)**</sup>     **(More info at end of page)**
 
