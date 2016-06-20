@@ -21,11 +21,15 @@ Will be included later on based upon use of Apache server or Jenkins server.
 #### Configure Global Security
 To set up Jenkins security go to "Manage Jenkins", then "Configure Global Security". From here set the security settings as desired. For basic security, simply select "Enable security" and "Jenkins’ own user database". Then select the type of authorization. This allows users to be created with a certain degree of authority (Users located in "People" tab). For greater security, implement the methods shown [here](https://wiki.jenkins-ci.org/display/JENKINS/Standard+Security+Setup) and [here](https://wiki.jenkins-ci.org/display/JENKINS/Securing+Jenkins).
 
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/security.png" width = "500">
+
 #### Install Plugins
 There are plenty of plugins to choose from but for basic operation, only the "git plugin" is needed. Simply search for available plugins in the "Manage Plugins" section. Other useful plugins include the "xunit plugin" for xunit test results or "TAP plugin" for TAP test results which tend to be more comprehensive.
 
 #### Configure Settings
 head to "Manage Jenkins" >>> "Configure System". Under "Jenkins Location" input the System admin e-mail address. Under "Git" enter the "Path to Git executable" as the location of git.exe on your machine. If you aren't sure where it is, open up a command prompt window and type "git --version" then "where git.exe" to have the location returned to you. 
+
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/git.png" width = "650">
 
 Also it might be beneficial to avoid using folder or file names with spaces. There may be issues with using 
 "C:\'Program Files'\matlab" in your path over "C:\Progra~1\matlab" or Progra~2 for Program Files (x86). However, I haven't had any problems with spaces in Jenkins, rather on other applications such as Tomcat.
@@ -37,13 +41,19 @@ Create a New Item from the side bar and give it a name. Now select "Freestyle pr
 
 1. Select "Github Project" under Description box, and enter the Github project URL, e.g. https://github.com/user/project
 
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/project.png" width = "750">
+
 2. Select Git as the Source Code Management with the repository URL (https://github.com/user/project.git). Add the branch you want to build to. In our case we use the  "test" branch, so type "*/test".
 
 3. Under that same section, add an additional behavior, "Merge before build". Set the name of the repository (usually 'origin'), and the branch to merge to (in this case 'master'). Leave the rest with the default settings.
 
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/merge.png" width = "750">
+
 4. next add the Build Trigger. In our case we would build periodically. Select the question mark next to the schedule box to properly understand scheduling syntax. To set as 12:00am daily, type "0 0 * * \*" into the box.<sup>**(1)**</sup>     **(More info at end of page)**
 
 5. Now add a Post-build action. Select "Git Publisher" and the options, "Publish Only if build Succeeds" and "Merge Results". Then add "master" as the "Branch to Push". Then "origin" as the "Target remote name"
+
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/publish.png" width = "750">
 
 6. the Build step is explained below in its own section.
 
@@ -52,6 +62,8 @@ Create a New Item from the side bar and give it a name. Now select "Freestyle pr
 #### Build Step
 
 First off, make sure that your project is under the main MATLAB directory where projects tend to be created. Then it would be wise to test if matlab works properly from the command prompt. Issues are likely to arise since your machine is different from mine but here is an example of what a command on mine looks like after selecting "Execute Windows Batch command":
+
+<img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/batch.png" width = "750">
 
 `start /wait matlab -nodesktop -nosplash -minimize -wait -r "addpath(genpath('C:\Users\username\Documents\Matlab\Test')); test2" -logfile unittestlog.txt`
 
