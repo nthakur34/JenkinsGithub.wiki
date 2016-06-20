@@ -10,7 +10,7 @@ Its rather simple. Just fetch any new branches. Checkout the testing branch. com
 ## Prerequisites
 * Matlab installed
 * Git installed with git.exe in path
-* JDK would be usefule
+* JDK would be useful
 
 ## Installation
 
