@@ -1,5 +1,5 @@
 # Welcome to the JenkinsGithub wiki! 
-Setup currently for Windows only. Tutorial to get Jenkins up and running and connected to Github. Specifically, it sets up Matlab to run tests for code in specified branches of a project. Here i set up Jenkins to build the project on the "test" branch every day at 12:00am.
+Setup currently for Windows only. Tutorial to get Jenkins up and running and connected to Github. Specifically, it sets up Matlab to run tests for code in specified branches of a project. Here i set up Jenkins to build the project on the "test" branch every day at 12:00am for the CERR Github project.
 
 ## Prerequisites
 * Matlab installed
@@ -34,4 +34,30 @@ Create a New Item from the side bar and give it a name. Now select "Freestyle pr
 
 3. Under that same section, add an additional behavior, "Merge before build". Set the name of the repository (usually 'origin'), and the branch to merge to (in this case 'master'). Leave the rest with the default settings.
 
-4. next add the Build Trigger. In our case we would build periodically. Select the question mark next to the schedule box to properly understand scheduling syntax. To set as 12:00am daily, type "0 0 * * \*" into the box. However, if we were to organize testing scripts so for example we have x scripts that run 10*x tests, it may be easier to type "H 0 * * *" or "H H * * *", which would run the tests evenly from 12:00 to 12:59am or 12:00am to 11:59am to lighten the load on the system. Of course this isn't required or even necessary for the CERR project, but may become important in the case of massive growth.
+4. next add the Build Trigger. In our case we would build periodically. Select the question mark next to the schedule box to properly understand scheduling syntax. To set as 12:00am daily, type "0 0 * * \*" into the box.<sup>**(1)**</sup>     **(More info at end of page)**
+
+5. Now add a Post-build action. Select "Git Publisher" and the options, "Publish Only if build Succeeds" and "Merge Results". Then add "master" as the "Branch to Push". Then "origin" as the "Target remote name"
+
+6. the Build step is explained below in its own section.
+
+#### Build Step
+
+First off, make sure that your project is under the main MATLAB directory where projects tend to be created. Then it would be wise to test if matlab works properly from the command prompt. Issues are likely to arise since your machine is different from mine but here is an example of what a command on mine looks like after selecting "Execute Windows Batch command":
+
+`start /wait matlab -nodesktop -nosplash -minimize -wait -r "addpath(genpath('C:\Users\username\Documents\Matlab\Test')); test2" -logfile unittestlog.txt`
+
+`set output=%errorlevel%`
+
+`MORE unittestlog.txt`
+
+`EXIT %output%`
+
+I set a starting command which opens matlab without the entire IDE, waits for it to load, then performs the function in parenthesis. In this case I add a folder with its sub-directories to the path. My example has it named as "Test" but it should be replaced by "CERR". after the semi-colon, the script name can be run directly (in this case, test2). The logfile is used to obtain Matlab output because Jenkins on windows makes this difficult , while the output is set as the error level. an error level of zero means the testing scripts ended without an error, while any number greater signifies a failure. The Matlab function is expected to return the proper value however, so tests should be thorough and correct.<sup>**(2)**</sup>
+
+***
+
+##### Additional Info
+
+1. However, if we were to organize testing scripts so for example we have x scripts that run 10*x tests, it may be easier to type "H 0 * * *" or "H H * * *", which would run the tests evenly from 12:00 to 12:59am or 12:00am to 11:59am to lighten the load on the system. Of course this isn't required or even necessary for the CERR project, but may become important in the case of massive growth.
+
+2. Many errors may occur during the build step. Matlab could have licensing issues through Jenkins. and a -c flag would need to be added and directed to the correct license. It may also simply not work, so `matlab` in the command prompt might need to be replace with the entire path `C:\blabla\matlab`. Of course, there could be many different issues that are beyond the scope of this tutorial. reading the console log in Jenkins can give you an idea of what's wrong however. For example, if the build always fails because Matlab won't start, it may be better to install a Tomcat Apache server and set it up to run Jenkins. Here are some excellent [instructions on Mathworks](http://www.mathworks.com/matlabcentral/answers/239375#answer_191229).
