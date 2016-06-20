@@ -11,7 +11,7 @@ Create a New Item from the side bar and give it a name. Now select "Freestyle pr
 
 <img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/new2.png" width = "750">
 
-4. next add the Build Trigger. In our case we would build periodically. Select the question mark next to the schedule box to properly understand scheduling syntax. To set as 12:00am daily, type "0 0 * * \*" into the box.<sup>**(1)**</sup>     **(More info at end of page)**
+4. next add the Build Trigger. In our case we would build periodically. Select the question mark next to the schedule box to properly understand scheduling syntax. To set as 12:00am daily, type "0 0 * * \*" into the box.<sup>**[(1)](https://github.com/nthakur34/JenkinsGithub/wiki/Additional-Info)**</sup>     **(<<< Click for more info)**
 
 5. Now add a Post-build action. Select "Git Publisher" and the options, "Publish Only if build Succeeds" and "Merge Results". Then add "master" as the "Branch to Push". Then "origin" as the "Target remote name"
 
