@@ -23,7 +23,10 @@ Create a New Item from the side bar and give it a name. Now select "Freestyle pr
 
 #### Build Step
 
-First off, make sure that your project is under the main MATLAB directory where projects tend to be created. Then it would be wise to test if matlab works properly from the command prompt. Issues are likely to arise since your machine is different from mine but here is an example of what a command on mine looks like after selecting "Execute Windows Batch command":
+First off, make sure that your project is under the main MATLAB directory where projects tend to be created. Then it would be wise to test if matlab works properly from the command prompt. 
+
+###### Windows
+Issues are likely to arise since your machine is different from mine but here is an example of what a command on mine looks like after selecting "Execute Windows Batch command":
 
 <img src="https://raw.githubusercontent.com/nthakur34/JenkinsGithub/master/batch.png" width = "750">
 
@@ -36,6 +39,10 @@ First off, make sure that your project is under the main MATLAB directory where 
 `EXIT %output%`
 
 I set a starting command which opens matlab without the entire IDE, waits for it to load, then performs the function in parenthesis. In this case I add a folder with its sub-directories to the path. My example has it named as "Test" but it should be replaced by "CERR". after the semi-colon, the script name can be run directly (in this case, test2). The logfile is used to obtain Matlab output because Jenkins on windows makes this difficult , while the output is set as the error level. an error level of zero means the testing scripts ended without an error, while any number greater signifies a failure. The Matlab function is expected to return the proper value however, so tests should be thorough and correct.<sup>**[(2)](https://github.com/nthakur34/JenkinsGithub/wiki/Additional-Info)**</sup>
+
+###### Linux
+
+To be added
 
 ****
 
